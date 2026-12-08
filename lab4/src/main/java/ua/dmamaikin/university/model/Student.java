@@ -7,6 +7,10 @@ public class Student extends Human {
 
     private String recordBookNumber;
 
+    /** Порожній конструктор потрібен Jackson для відновлення об'єкта з JSON. */
+    protected Student() {
+    }
+
     public Student(String firstName, String lastName, String patronymic, Sex sex, String recordBookNumber) {
         super(firstName, lastName, patronymic, sex);
         this.recordBookNumber = recordBookNumber;

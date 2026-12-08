@@ -10,6 +10,10 @@ public class Human {
     private String patronymic;
     private Sex sex;
 
+    /** Порожній конструктор потрібен Jackson для відновлення об'єкта з JSON. */
+    protected Human() {
+    }
+
     public Human(String firstName, String lastName, String patronymic, Sex sex) {
         this.firstName = firstName;
         this.lastName = lastName;

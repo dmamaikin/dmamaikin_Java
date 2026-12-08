@@ -9,10 +9,14 @@ import ua.dmamaikin.university.controller.UniversityCreator;
 import ua.dmamaikin.university.controller.UnitPlan;
 import ua.dmamaikin.university.model.StructuralUnit;
 import ua.dmamaikin.university.model.University;
+import ua.dmamaikin.university.storage.JsonManager;
+
+import java.io.IOException;
+import java.nio.file.Path;
 
 /**
- * Лабораторна робота 3. ООП.
- * Точка входу: створює типовий університет і виводить його структуру.
+ * Лабораторна робота 4. JUnit. Json.
+ * Створює типовий університет, записує його у JSON-файл, зчитує назад і порівнює.
  */
 public class Run {
 
@@ -21,9 +25,19 @@ public class Run {
     private static final int DEPARTMENTS_PER_FACULTY = 2;
     private static final int FACULTIES_PER_UNIVERSITY = 2;
 
-    public static void main(String[] args) {
+    private static final Path JSON_FILE = Path.of("university.json");
+
+    public static void main(String[] args) throws IOException {
         University university = createTypycalUniversity();
         printUnit(university, 0);
+
+        JsonManager jsonManager = new JsonManager();
+        jsonManager.writeToFile(university, JSON_FILE);
+        System.out.println();
+        System.out.println("Університет записано у файл " + JSON_FILE.toAbsolutePath());
+
+        University restored = jsonManager.readFromFile(JSON_FILE);
+        System.out.println("Університет відновлено з файлу. Об'єкти рівні: " + university.equals(restored));
     }
 
     /** Будує ланцюжок створювачів: кожен наступний використовує створювач нижчого рівня. */

@@ -15,7 +15,11 @@ public abstract class StructuralUnit<M> {
 
     private String name;
     private Human head;
-    private final List<M> members = new ArrayList<>();
+    private List<M> members = new ArrayList<>();
+
+    /** Порожній конструктор потрібен Jackson для відновлення об'єкта з JSON. */
+    protected StructuralUnit() {
+    }
 
     protected StructuralUnit(String name, Human head) {
         this.name = name;
