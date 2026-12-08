@@ -1,0 +1,13 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Maven
+target/
+
+# Файли, які створюють програми під час запуску
+*.json.tmp
+university.json
+*.mv.db
+*.trace.db
